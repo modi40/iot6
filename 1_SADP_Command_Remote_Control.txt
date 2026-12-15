@@ -1,0 +1,29 @@
+package exam;
+
+import java.util.Scanner;
+
+interface Command {
+    void execute();
+}
+
+class Light {
+    void on()  { System.out.println("Light is ON"); }
+    void off() { System.out.println("Light is OFF"); }
+}
+
+public class RemoteControl {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Light light = new Light();
+        while (true) {
+            System.out.println("1. ON  2. OFF  3. Exit");
+            int n = sc.nextInt();
+            Command command;
+            if (n == 1) command = light::on;
+            else if (n == 2) command = light::off;
+            else if (n == 3) break;
+            else continue;
+            command.execute();
+        }
+    }
+}
